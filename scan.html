@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <title>Scan Batik – Kawruh Batik</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Noto+Sans+Javanese&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="halaman.css">
+  <style>
+body { background: #000; }
+
+.scan {
+  min-height: calc(100svh - var(--h));
+  display: flex;
+  flex-direction: column;
+  background: #000;
+}
+
+/* ---------- Layar kamera ---------- */
+.layar {
+  position: relative;
+  flex: 1;
+  min-height: 340px;
+  overflow: hidden;
+  background: #0b0f19;
+}
+.layar video,
+.layar img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.layar [hidden] { display: none; }
+
+/* Bingkai + garis pindai ala Google Lens */
+.bingkai {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(72vw, 360px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.bingkai i {
+  position: absolute;
+  width: 38px;
+  height: 38px;
+  border: 4px solid #fff;
+  border-radius: 10px;
+}
+.bingkai i:nth-child(1) { top: 0; left: 0; border-right: 0; border-bottom: 0; }
+.bingkai i:nth-child(2) { top: 0; right: 0; border-left: 0; border-bottom: 0; }
+.bingkai i:nth-child(3) { bottom: 0; left: 0; border-right: 0; border-top: 0; }
+.bingkai i:nth-child(4) { bottom: 0; right: 0; border-left: 0; border-top: 0; }
+.bingkai b {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  top: 4%;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, transparent, var(--emas), transparent);
+  box-shadow: 0 0 14px var(--emas);
+  animation: pindai 2.2s ease-in-out infinite alternate;
+}
+@keyframes pindai { to { top: 96%; } }
+.layar.diam .bingkai b { display: none; }
+
+.petunjuk {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  max-width: calc(100% - 32px);
+  padding: 8px 14px;
+  border-radius: 999px;
+  transform: translateX(-50%);
+  background: rgba(0, 0, 0, 0.55);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* ---------- Tombol kontrol ---------- */
+.kontrol {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 44px;
+  padding: 18px 0 calc(18px + env(safe-area-inset-bottom));
+  background: #000;
+}
+.rana {
+  width: 72px;
+  height: 72px;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: inset 0 0 0 4px #000;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.15s ease;
+}
+.rana:active { transform: scale(0.9); }
+.sisi {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.sisi:active { opacity: 0.6; }
+
+/* ---------- Hasil ---------- */
+.hasil-scan {
+  padding: 24px var(--pad) calc(28px + env(safe-area-inset-bottom));
+  background: var(--navy-2);
+}
+.hasil-scan[hidden] { display: none; }
+.hasil-scan .isi { max-width: 640px; margin: 0 auto; }
+.hasil-scan h2 { margin-bottom: 6px; font-size: 1.3rem; }
+.hasil-scan p { margin-bottom: 16px; line-height: 1.6; color: rgba(255, 255, 255, 0.85); }
+.hasil-scan .tombol-baris { display: flex; flex-wrap: wrap; gap: 10px; }
+  </style>
+</head>
+<body>
+  <script src="chrome.js"></script>
+
+  <main class="scan">
+
+    <div class="layar" id="layar">
+      <video id="video" playsinline muted autoplay></video>
+      <img id="foto" alt="Foto batik" hidden>
+      <div class="bingkai" aria-hidden="true">
+        <i></i><i></i><i></i><i></i>
+        <b></b>
+      </div>
+      <p class="petunjuk" id="petunjuk">Membuka kamera…</p>
+    </div>
+
+    <div class="kontrol">
+      <button class="sisi" id="galeri" type="button" aria-label="Pilih dari galeri">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="4" width="18" height="16" rx="3"/>
+          <circle cx="9" cy="10" r="1.8"/>
+          <path d="M21 16l-5-5-8 9"/>
+        </svg>
+      </button>
+      <button class="rana" id="rana" type="button" aria-label="Ambil foto"></button>
+      <button class="sisi" id="balik" type="button" aria-label="Putar kamera">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 8a8 8 0 0 0-14-2L4 8M4 4v4h4"/>
+          <path d="M4 16a8 8 0 0 0 14 2l2-2M20 20v-4h-4"/>
+        </svg>
+      </button>
+    </div>
+
+    <section class="hasil-scan" id="hasil" hidden>
+      <div class="isi">
+        <h2 id="hasil-judul">Foto tersimpan</h2>
+        <p id="hasil-teks"></p>
+        <div class="tombol-baris">
+          <button class="btn emas" id="ulang" type="button">Foto ulang</button>
+          <a class="btn garis" href="motifjogja.html">Lihat motif khas Yogyakarta</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kamera bawaan HP (cadangan kalau kamera langsung tidak bisa dibuka) -->
+    <input type="file" id="berkas-kamera" accept="image/*" capture="environment" hidden>
+    <!-- Galeri -->
+    <input type="file" id="berkas-galeri" accept="image/*" hidden>
+    <canvas id="kanvas" hidden></canvas>
+
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var layar = $('layar'), video = $('video'), foto = $('foto'), petunjuk = $('petunjuk');
+  var kanvas = $('kanvas'), hasil = $('hasil');
+  var stream = null, hadap = 'environment', diam = false, urlFoto = null;
+
+  /* ====== SAMBUNGKAN PENGENALAN MOTIF DI SINI ======
+     Fungsi ini menerima foto (Blob) dan harus mengembalikan Promise berisi
+     { nama: 'Parang Rusak', makna: '...' }  atau  null kalau belum dikenali.
+     Sementara ini selalu null, jadi yang tampil hanya foto hasil jepretan. */
+  function kenaliBatik(blob) {
+    return Promise.resolve(null);
+  }
+
+  function berhenti() {
+    if (stream) {
+      stream.getTracks().forEach(function (t) { t.stop(); });
+      stream = null;
+    }
+    video.srcObject = null;
+  }
+
+  function gagal(pesan) {
+    petunjuk.textContent = pesan + ' Pakai tombol kamera atau galeri.';
+  }
+
+  async function bukaKamera() {
+    berhenti();
+    diam = false;
+    layar.classList.remove('diam');
+    foto.hidden = true;
+    video.hidden = false;
+    hasil.hidden = true;
+    petunjuk.textContent = 'Membuka kamera…';
+
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      gagal('Kamera langsung tidak tersedia (butuh HTTPS).');
+      return;
+    }
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: { ideal: hadap }, width: { ideal: 1920 }, height: { ideal: 1080 } },
+        audio: false
+      });
+      video.srcObject = stream;
+      await video.play().catch(function () {});
+      petunjuk.textContent = 'Arahkan kamera ke kain batik';
+    } catch (e) {
+      gagal('Izin kamera ditolak atau kamera tidak ditemukan.');
+    }
+  }
+
+  function tampilFoto(blob) {
+    if (urlFoto) URL.revokeObjectURL(urlFoto);
+    urlFoto = URL.createObjectURL(blob);
+    foto.src = urlFoto;
+    foto.hidden = false;
+    video.hidden = true;
+    berhenti();
+    diam = true;
+    layar.classList.add('diam');
+    petunjuk.textContent = 'Foto diambil';
+
+    $('hasil-judul').textContent = 'Menganalisis…';
+    $('hasil-teks').textContent = '';
+    hasil.hidden = false;
+    hasil.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+    kenaliBatik(blob).then(function (h) {
+      if (h) {
+        $('hasil-judul').textContent = h.nama;
+        $('hasil-teks').textContent = h.makna || '';
+      } else {
+        $('hasil-judul').textContent = 'Foto tersimpan';
+        $('hasil-teks').textContent = 'Pengenalan motif belum aktif. Sementara itu, cocokkan fotomu dengan motif di halaman Motif khas Yogyakarta.';
+      }
+    }).catch(function () {
+      $('hasil-judul').textContent = 'Foto tersimpan';
+      $('hasil-teks').textContent = 'Terjadi kendala saat mengenali motif. Coba foto ulang.';
+    });
+  }
+
+  function ambil() {
+    if (!stream) { $('berkas-kamera').click(); return; }
+    var w = video.videoWidth, h = video.videoHeight;
+    if (!w || !h) return;
+    kanvas.width = w;
+    kanvas.height = h;
+    kanvas.getContext('2d').drawImage(video, 0, 0, w, h);
+    kanvas.toBlob(function (b) { if (b) tampilFoto(b); }, 'image/jpeg', 0.92);
+  }
+
+  function dariBerkas(e) {
+    var f = e.target.files && e.target.files[0];
+    if (f) tampilFoto(f);
+    e.target.value = '';
+  }
+
+  $('rana').addEventListener('click', ambil);
+  $('galeri').addEventListener('click', function () { $('berkas-galeri').click(); });
+  $('berkas-galeri').addEventListener('change', dariBerkas);
+  $('berkas-kamera').addEventListener('change', dariBerkas);
+  $('ulang').addEventListener('click', bukaKamera);
+  $('balik').addEventListener('click', function () {
+    hadap = (hadap === 'environment') ? 'user' : 'environment';
+    if (!diam) bukaKamera();
+  });
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) berhenti();
+    else if (!diam && !stream) bukaKamera();
+  });
+  window.addEventListener('pagehide', berhenti);
+
+  bukaKamera();
+})();
+  </script>
+</body>
+</html>

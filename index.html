@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#111827">
+  <title>Kawruh Batik</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Noto+Sans+Javanese&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="halaman.css">
+  <style>
+/* ---------- Pengenalan ---------- */
+.awal {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: min(88svh, 46rem);
+  padding: 48px 0;
+  background: var(--coklat);
+  overflow: hidden;
+}
+.awal .gambar {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 0;
+  -webkit-mask-image: linear-gradient(to bottom, #000 30%, transparent);
+  mask-image: linear-gradient(to bottom, #000 30%, transparent);
+}
+.awal::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(rgba(17, 24, 39, 0.55), rgba(138, 79, 36, 0.35));
+}
+.buat { position: relative; z-index: 2; }
+
+.awal h1 {
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(2.2rem, 9vw, 4.5rem);
+  line-height: 1.1;
+  color: #fff;
+}
+.slogan {
+  margin-top: 8px;
+  font-size: clamp(1.1rem, 4vw, 1.6rem);
+  color: var(--krem);
+}
+
+.A {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  max-width: 520px;
+  margin-top: 32px;
+}
+.kotak {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  border-radius: 18px;
+  overflow: hidden;
+  color: var(--krem);
+  background: linear-gradient(145deg, var(--coklat), var(--coklat-tua));
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.2s ease;
+}
+.kotak:active { transform: scale(0.96); }
+.kotak img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+}
+.kotak svg { width: 46%; height: auto; }
+.kotak span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 18px 6px 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-align: center;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+}
+
+/* ---------- Motif Unggulan ---------- */
+.motif {
+  padding: 40px 0 48px;
+  background: var(--coklat);
+}
+.macam {
+  display: flex;
+  gap: 16px;
+  margin-top: 24px;
+  padding: 0 var(--pad) 8px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 var(--pad);
+  scrollbar-width: none;
+}
+.macam::-webkit-scrollbar { display: none; }
+
+.macam figure {
+  position: relative;
+  flex: 0 0 min(72vw, 280px);
+  scroll-snap-align: start;
+}
+.macam img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 14px;
+  background: var(--coklat-tua);
+}
+.macam figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 36px 16px 14px;
+  border-radius: 0 0 14px 14px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.75));
+}
+.macam figcaption h3 { font-size: 1.15rem; }
+.macam figcaption p {
+  margin-top: 2px;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* ---------- Cara Pembuatan ---------- */
+.videos {
+  padding: 48px 0;
+  background: var(--krem);
+  color: var(--coklat-tua);
+}
+.alur {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px 20px;
+  margin-top: 28px;
+}
+.alur li {
+  padding: 20px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(92, 51, 23, 0.12);
+}
+.alur .no {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  margin-bottom: 12px;
+  border-radius: 50%;
+  background: var(--coklat);
+  color: #fff;
+  font-weight: 700;
+}
+.alur h3 { font-size: 1.1rem; margin-bottom: 4px; }
+.alur p { font-size: 0.95rem; color: #6b4a33; }
+
+/* ---------- Fakta ---------- */
+.facts {
+  padding: 56px 0;
+  background: var(--navy-2);
+}
+.facts h2 {
+  margin-bottom: 12px;
+  font-family: 'Cinzel Decorative', serif;
+  font-size: clamp(1.5rem, 5vw, 2.2rem);
+  color: var(--emas);
+}
+.facts p {
+  max-width: 640px;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* ---------- Ajakan ---------- */
+.ajak {
+  padding: 48px 0;
+  text-align: center;
+  background: var(--coklat);
+}
+.ajak p {
+  margin-bottom: 20px;
+  font-size: clamp(1.3rem, 5vw, 1.8rem);
+  font-weight: 600;
+  color: #fff;
+}
+.tombol-ajak {
+  display: inline-block;
+  padding: 0.85rem 1.75rem;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--coklat-tua);
+  font-weight: 600;
+  transition: transform 0.2s ease;
+}
+.tombol-ajak:active { transform: scale(0.96); }
+
+@media (min-width: 768px) {
+  .macam {
+    padding-left: max(var(--pad), calc((100vw - 1100px) / 2 + var(--pad)));
+    padding-right: var(--pad);
+    scroll-padding-left: max(var(--pad), calc((100vw - 1100px) / 2 + var(--pad)));
+  }
+  .A { gap: 16px; }
+  .kotak span { font-size: 0.95rem; }
+}
+  </style>
+</head>
+<body>
+
+  <script src="chrome.js"></script>
+
+  <main>
+
+    <!-- Pengenalan -->
+    <section class="awal">
+      <img class="gambar" src="gambar1.jpg" alt="">
+      <div class="buat wrap">
+        <h1>Ngangsu Kawruh</h1>
+        <p class="slogan">Ngenal batik</p>
+
+        <div class="A">
+          <a class="kotak" href="kenalbatik.html">
+            <img src="buku.jpg" alt="">
+            <span>Tentang batik</span>
+          </a>
+          <a class="kotak" href="game.html">
+            <img src="stik-ps.jpg" alt="">
+            <span>Game</span>
+          </a>
+          <a class="kotak" href="scan.html">
+            <img src="scan.jpg" alt="">
+            <span>Scan batik</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Motif Unggulan -->
+    <section class="motif">
+      <div class="wrap">
+        <h2 class="font">Motif Unggulan</h2>
+      </div>
+      <div class="macam">
+        <figure>
+          <img src="Batik1.jpg" alt="Batik Parang">
+          <figcaption><h3>Batik Parang</h3><p>Garis diagonal bak ombak, lambang keteguhan.</p></figcaption>
+        </figure>
+        <figure>
+          <img src="Batik1.jpg" alt="Batik Kawung">
+          <figcaption><h3>Batik Kawung</h3><p>Bulatan berpola buah aren, lambang kesucian.</p></figcaption>
+        </figure>
+        <figure>
+          <img src="Batik1.jpg" alt="Batik Truntum">
+          <figcaption><h3>Batik Truntum</h3><p>Motif bintang kecil, lambang cinta yang tumbuh.</p></figcaption>
+        </figure>
+        <figure>
+          <img src="Batik1.jpg" alt="Batik Sido Mukti">
+          <figcaption><h3>Batik Sido Mukti</h3><p>Motif pengantin, harapan hidup mulia.</p></figcaption>
+        </figure>
+        <figure>
+          <img src="Batik1.jpg" alt="Batik Ceplok">
+          <figcaption><h3>Batik Ceplok</h3><p>Pola geometris berulang yang rapi.</p></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Alur pembuatan -->
+    <section class="videos">
+      <div class="wrap">
+        <h2 class="font">Cara Pembuatan</h2>
+        <ol class="alur">
+          <li>
+            <span class="no">1</span>
+            <h3>Membuat pola</h3>
+            <p>Motif digambar dulu di kain dengan pensil.</p>
+          </li>
+          <li>
+            <span class="no">2</span>
+            <h3>Nyanting</h3>
+            <p>Malam panas ditorehkan mengikuti pola memakai canting.</p>
+          </li>
+          <li>
+            <span class="no">3</span>
+            <h3>Pewarnaan</h3>
+            <p>Kain dicelup atau dicolet agar bagian tanpa malam terwarnai.</p>
+          </li>
+          <li>
+            <span class="no">4</span>
+            <h3>Nglorod</h3>
+            <p>Kain direbus untuk melepas malam, motif pun tampak.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Fakta menarik -->
+    <section class="facts">
+      <div class="wrap latarf">
+        <h2>Sebuah fakta</h2>
+        <p>Pada 2 Oktober 2009, UNESCO menetapkan batik Indonesia sebagai Warisan Budaya Takbenda Kemanusiaan. Tanggal itu kini diperingati sebagai Hari Batik Nasional.</p>
+      </div>
+    </section>
+
+    <!-- Ajakan -->
+    <section class="ajak">
+      <div class="wrap">
+        <p>Ayo kanca-kanca, kenali batikmu!</p>
+        <a class="tombol-ajak" href="scan.html">Coba scan batik</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <strong>Kawruh Batik</strong>
+      <span>Ngangsu kawruh, ngenal batik</span>
+      <a href="tentang.html">Tentang Kami</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
