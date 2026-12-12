@@ -53,6 +53,16 @@
   color: var(--krem);
 }
 
+.pengantar {
+  max-width: 600px;
+  margin-top: 16px;
+  font-size: clamp(0.95rem, 3.4vw, 1.05rem);
+  line-height: 1.7;
+  color: #fff;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
+}
+.pengantar + .pengantar { margin-top: 10px; }
+
 .A {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -293,7 +303,7 @@
   /* Ajakan "Ayo kanca-kanca": tepat di tengah layar */
   .ajak .wrap { max-width: none; margin: 0 auto; }
 }
-
+  
 }
   </style>
 </head>
@@ -308,7 +318,10 @@
       <img class="gambar" src="gambar1.jpg" alt="">
       <div class="buat wrap">
         <h1>Ngangsu Kawruh</h1>
-        <p class="slogan">Ngenal batik</p>
+        <b class="slogan">Ngenal batik</b>
+
+        <p class="pengantar">Batik merupakan salah satu warisan budaya Indonesia yang memiliki nilai seni, sejarah, dan filosofi mendalam. Dibuat melalui proses kreatif menggunakan malam (lilin batik) dan pewarna pada kain, setiap motif batik memiliki keunikan serta makna tersendiri. Dari proses pembuatannya hingga beragam motif yang berkembang di setiap daerah, batik menjadi bagian penting dari identitas dan kekayaan budaya Indonesia.</p>
+        <p class="pengantar">Melalui Kawruh Batik, mari mengenal lebih dekat keindahan batik, mempelajari proses pembuatannya, memahami filosofi di balik setiap motif, serta melestarikan warisan budaya Nusantara.</p>
 
         <div class="A">
           <a class="kotak" href="kenalbatik.html">
@@ -342,7 +355,7 @@
           <figcaption><h3>Batik Kawung</h3><p>Bulatan berpola buah aren, lambang kesucian.</p></figcaption>
         </figure>
         <figure>
-          <img src="Batik3.jpg" alt="Batik Truntum">
+          <img src="truntum.jpeg" alt="Batik Truntum">
           <figcaption><h3>Batik Truntum</h3><p>Motif bintang kecil, lambang cinta yang tumbuh.</p></figcaption>
         </figure>
         <figure>
@@ -350,7 +363,7 @@
           <figcaption><h3>Batik Sido Mukti</h3><p>Motif pengantin, harapan hidup mulia.</p></figcaption>
         </figure>
         <figure>
-          <img src="Batik5.jpg" alt="Batik Ceplok" onerror="this.closest('figure').remove()">
+          <img src="ceplok.jpg" alt="Batik Ceplok">
           <figcaption><h3>Batik Ceplok</h3><p>Pola geometris berulang yang rapi.</p></figcaption>
         </figure>
       </div>

@@ -10,6 +10,15 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Noto+Sans+Javanese&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="halaman.css">
+  <style>
+    .chip { margin-top: 2px; }
+    .anggota { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 16px; }
+    .anggota li { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 16px; background: #fff; color: var(--coklat-tua); box-shadow: 0 4px 14px rgba(92, 51, 23, 0.12); }
+    .avatar { flex: none; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--coklat); color: #fff; }
+    .anggota b { display: block; font-size: 1.02rem; line-height: 1.3; }
+    .anggota small { color: #6b4a33; }
+    .kontak { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  </style>
 </head>
 <body>
   <script src="chrome.js"></script>
@@ -19,12 +28,71 @@
     <section class="hero-dalam">
       <div class="wrap">
         <h1>Tentang Kami</h1>
+        <p>Ngangsu kawruh, ngenal batik</p>
       </div>
     </section>
 
-    <!-- Isi halaman ini nanti. Tambahkan <section class="bagian krem"> ... </section> sesuai kebutuhan. -->
-    <section class="bagian krem" style="min-height: 50svh">
+    <!-- Mengenal -->
+    <section class="bagian krem">
       <div class="wrap">
+        <h2 class="font">Mengenal Kawruh Batik</h2>
+        <p class="teks">Kawruh Batik merupakan website edukasi interaktif yang dibuat sebagai bagian dari Project Kokurikuler Kelompok 1 SMA Negeri 1 Yogyakarta. Website ini hadir sebagai media untuk mengenalkan kekayaan budaya batik Indonesia, khususnya filosofi, makna, motif, dan proses pembuatannya.</p>
+        <p class="teks">Melalui perpaduan informasi budaya dan teknologi digital, kami berharap generasi muda dapat mengenal, memahami, serta ikut melestarikan warisan batik agar tetap dikenal sepanjang masa.</p>
+      </div>
+    </section>
+
+    <!-- Tujuan -->
+    <section class="bagian navy2">
+      <div class="wrap">
+        <h2 class="font">Tujuan Pembuatan Website</h2>
+        <div class="grid-kartu">
+          <div class="kartu gelap"><p>Mengenalkan berbagai motif batik beserta filosofi dan maknanya.</p></div>
+          <div class="kartu gelap"><p>Memberikan informasi mengenai sejarah dan proses pembuatan batik.</p></div>
+          <div class="kartu gelap"><p>Menghadirkan media pembelajaran batik yang menarik dan interaktif.</p></div>
+          <div class="kartu gelap"><p>Meningkatkan kepedulian generasi muda terhadap pelestarian budaya Indonesia.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tim -->
+    <section class="bagian krem">
+      <div class="wrap">
+        <h2 class="font">Tim Pengembang</h2>
+        <span class="chip">Kelompok 1 · SMA Negeri 1 Yogyakarta</span>
+        <ul class="anggota">
+          <li>
+            <span class="avatar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></span>
+            <span><b>Azalia Naura Pramusita</b><small>Nomor Absen 07</small></span>
+          </li>
+          <li>
+            <span class="avatar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></span>
+            <span><b>Azzahra Ramadhani</b><small>Nomor Absen 09</small></span>
+          </li>
+          <li>
+            <span class="avatar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></span>
+            <span><b>Davian Luqman Al Hakim Fortuna</b><small>Nomor Absen 13</small></span>
+          </li>
+          <li>
+            <span class="avatar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></span>
+            <span><b>Fauzi Aprilio Efendi</b><small>Nomor Absen 16</small></span>
+          </li>
+          <li>
+            <span class="avatar"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></span>
+            <span><b>Syahida Kurnia Sari</b><small>Nomor Absen 34</small></span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Kontak -->
+    <section class="bagian coklat">
+      <div class="wrap">
+        <h2 class="font">Contact Person</h2>
+        <p class="teks">Informasi dan pertanyaan mengenai website Kawruh Batik dapat disampaikan melalui perwakilan Kelompok 1 &mdash; SMA Negeri 1 Yogyakarta.</p>
+        <div class="kontak">
+          <a class="btn emas" href="https://wa.me/6289526258717" target="_blank" rel="noopener">Davian &middot; 089526258717</a>
+          <a class="btn garis" href="https://wa.me/6287827026546" target="_blank" rel="noopener">Hida &middot; 087827026546</a>
+        </div>
       </div>
     </section>
 
