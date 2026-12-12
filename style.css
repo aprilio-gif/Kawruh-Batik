@@ -321,3 +321,16 @@ footer a { color: var(--emas); }
   * { transition-duration: 0.01ms !important; transition-delay: 0s !important; animation-duration: 0.01ms !important; }
   html { scroll-behavior: auto; }
 }
+
+/* ---------- Layar sangat lebar: konten menempel ke kiri (bukan di tengah) ---------- */
+@media (min-width: 1100px) {
+  :root { --gutter: clamp(32px, 6vw, 120px); }
+  .wrap {
+    max-width: calc(1280px + 2 * var(--gutter));
+    margin: 0;
+    padding-left: var(--gutter);
+    padding-right: var(--gutter);
+  }
+  .header { padding-left: var(--gutter); padding-right: calc(var(--gutter) - 8px); }
+  .menu { padding-left: var(--gutter); padding-right: var(--gutter); }
+}

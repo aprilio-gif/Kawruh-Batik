@@ -7,8 +7,7 @@
     ['Kenal Batik', 'kenalbatik.html'],
     ['Motif khas Yogyakarta', 'motifjogja.html'],
     ['Proses Membatik', 'proses.html'],
-    ['Kuis Batik', 'kuis.html'],
-    ['Game', 'game.html'],
+    ['Game', 'kuis.html'],
     ['Scan Batik', 'scan.html'],
     ['Tentang Kami', 'tentang.html']
   ];

@@ -10,6 +10,51 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Noto+Sans+Javanese&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="halaman.css">
+  <style>
+.pengantar { margin-bottom: 28px; }
+.tahap { list-style: none; counter-reset: t; display: grid; gap: 36px; --tj: #fff; --tp: rgba(255, 255, 255, 0.85); }
+.krem .tahap { --tj: var(--coklat-tua); --tp: #6b4a33; }
+.tahap li { counter-increment: t; display: grid; gap: 16px; align-items: center; }
+.tahap-gambar {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px dashed rgba(255, 255, 255, 0.3);
+  background: linear-gradient(145deg, var(--coklat), var(--coklat-tua));
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 600;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+.tahap-gambar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.tahap-gambar::before {
+  content: counter(t);
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--emas);
+  color: var(--coklat-tua);
+  font-weight: 700;
+}
+.tahap-teks h3 { margin: 4px 0 6px; font-size: 1.3rem; color: var(--tj); }
+.tahap-teks p { line-height: 1.7; color: var(--tp); }
+@media (min-width: 700px) {
+  .tahap { gap: 48px; }
+  .tahap li { grid-template-columns: minmax(240px, 44%) 1fr; gap: 36px; }
+  .tahap li:nth-child(even) { grid-template-columns: 1fr minmax(240px, 44%); }
+  .tahap li:nth-child(even) .tahap-gambar { order: 2; }
+  .tahap li:nth-child(even) .tahap-gambar::before { left: auto; right: 10px; }
+}
+  </style>
 </head>
 <body>
   <script src="chrome.js"></script>
@@ -56,58 +101,152 @@
       </div>
     </section>
 
-    <!-- Alur -->
+    <!-- Alur: tiap tahap punya gambar, kiri-kanan bergantian -->
     <section class="bagian navy2">
       <div class="wrap">
         <h2 class="font">Alur Pembuatan</h2>
-        <ol class="langkah">
+        <p class="teks pengantar">Delapan tahap membatik tulis, dari kain polos sampai motif yang utuh.</p>
+        <ol class="tahap">
           <li>
-            <span class="no">1</span>
-            <div>
-              <h3>Menyiapkan kain</h3>
+            <div class="tahap-gambar">
+              <span>Ilustrasi</span>
+              <img src="proses-01-memotong-kain.jpg" alt="Ilustrasi: Memotong kain" loading="lazy" onerror="this.remove()">
+            </div>
+            <div class="tahap-teks">
+              <span class="chip">Tahap 1</span>
+              <h3>Memotong kain</h3>
+              <p>Kain mori (katun) atau sutra dipotong sesuai ukuran yang akan dibuat.</p>
+            </div>
+          </li>
+          <li>
+            <div class="tahap-gambar">
+              <span>Ilustrasi</span>
+              <img src="proses-02-mencuci-kain.jpg" alt="Ilustrasi: Mencuci dan menyiapkan kain" loading="lazy" onerror="this.remove()">
+            </div>
+            <div class="tahap-teks">
+              <span class="chip">Tahap 2</span>
+              <h3>Mencuci dan menyiapkan kain</h3>
               <p>Kain dicuci agar kanji hilang, dijemur, lalu disetrika supaya rata dan mudah menyerap malam.</p>
             </div>
           </li>
           <li>
-            <span class="no">2</span>
-            <div>
-              <h3>Membuat pola</h3>
-              <p>Motif digambar di kain dengan pensil. Dalam bahasa Jawa disebut <em>nyorek</em>.</p>
+            <div class="tahap-gambar">
+              <span>Ilustrasi</span>
+              <img src="proses-03-membuat-pola.jpg" alt="Ilustrasi: Membuat pola (nyorek)" loading="lazy" onerror="this.remove()">
+            </div>
+            <div class="tahap-teks">
+              <span class="chip">Tahap 3</span>
+              <h3>Membuat pola (nyorek)</h3>
+              <p>Motif digambar di kain dengan pensil sebagai panduan untuk menorehkan malam.</p>
             </div>
           </li>
           <li>
-            <span class="no">3</span>
-            <div>
+            <div class="tahap-gambar">
+              <span>Ilustrasi</span>
+              <img src="proses-04-nyanting.jpg" alt="Ilustrasi: Nyanting" loading="lazy" onerror="this.remove()">
+            </div>
+            <div class="tahap-teks">
+              <span class="chip">Tahap 4</span>
               <h3>Nyanting</h3>
-              <p>Malam panas ditorehkan mengikuti pola memakai canting. Garis luar dibuat lebih dulu (klowong), lalu isian titik dan garis halus (isen-isen).</p>
+              <p>Malam panas ditorehkan mengikuti pola memakai canting. Garis luar (klowong) dibuat lebih dulu, lalu isian titik dan garis halus (isen-isen).</p>
             </div>
           </li>
           <li>
-            <span class="no">4</span>
-            <div>
+            <div class="tahap-gambar">
+              <span>Ilustrasi</span>
+              <img src="proses-05-nembok.jpg" alt="Ilustrasi: Nembok" loading="lazy" onerror="this.remove()">
+            </div>
+            <div class="tahap-teks">
+              <span class="chip">Tahap 5</span>
               <h3>Nembok</h3>
               <p>Bidang yang lebih luas ditutup dengan malam agar tidak terkena warna.</p>
             </div>
           </li>
           <li>
-            <span class="no">5</span>
-            <div>
+            <div class="tahap-gambar">
+              <span>Ilustrasi</span>
+              <img src="proses-06-pewarnaan.jpg" alt="Ilustrasi: Pewarnaan" loading="lazy" onerror="this.remove()">
+            </div>
+            <div class="tahap-teks">
+              <span class="chip">Tahap 6</span>
               <h3>Pewarnaan</h3>
-              <p>Kain dicelup atau dicolet. Bagian yang tertutup malam tetap berwarna asli. Untuk warna berlapis, proses malam dan celup bisa diulang.</p>
+              <p>Kain dicelup atau dicolet. Bagian yang tertutup malam tetap berwarna asli, dan proses malam serta celup bisa diulang untuk warna berlapis. Warna soga (cokelat) tradisional dapat dibuat dari bahan alami seperti kulit kayu tingi, tegeran, dan mengkudu.</p>
             </div>
           </li>
           <li>
-            <span class="no">6</span>
-            <div>
+            <div class="tahap-gambar">
+              <span>Ilustrasi</span>
+              <img src="proses-07-nglorod.jpg" alt="Ilustrasi: Nglorod" loading="lazy" onerror="this.remove()">
+            </div>
+            <div class="tahap-teks">
+              <span class="chip">Tahap 7</span>
               <h3>Nglorod</h3>
-              <p>Kain direbus dalam air mendidih untuk melepas malam. Setelah malam luruh, motif pun tampak.</p>
+              <p>Kain direbus dalam air panas untuk melepas malam (pelorodan). Setelah malam luruh, motif pun tampak jelas.</p>
             </div>
           </li>
           <li>
-            <span class="no">7</span>
-            <div>
+            <div class="tahap-gambar">
+              <span>Ilustrasi</span>
+              <img src="proses-08-mengeringkan.jpg" alt="Ilustrasi: Mencuci dan mengeringkan" loading="lazy" onerror="this.remove()">
+            </div>
+            <div class="tahap-teks">
+              <span class="chip">Tahap 8</span>
               <h3>Mencuci dan mengeringkan</h3>
               <p>Kain dibilas sampai bersih lalu dijemur di tempat teduh agar warnanya awet.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Alur khusus Batik Nitik -->
+    <section class="bagian krem">
+      <div class="wrap">
+        <h2 class="font">Alur Khusus: Batik Nitik</h2>
+        <p class="teks pengantar">Batik Nitik khas Yogyakarta prosesnya menyerupai batik tulis, tetapi teknik pencantingannya berbeda. Menurut penelitian Zuhro (2021), ada empat tahap utama.</p>
+        <ol class="tahap">
+          <li>
+            <div class="tahap-gambar">
+              <span>Ilustrasi</span>
+              <img src="nitik-1-garis-bantu.jpg" alt="Ilustrasi: Membuat garis bantu" loading="lazy" onerror="this.remove()">
+            </div>
+            <div class="tahap-teks">
+              <span class="chip">Tahap 1</span>
+              <h3>Membuat garis bantu</h3>
+              <p>Kain dilipat untuk menentukan titik acuan, lalu dibuat garis diagonal dengan pensil yang membentuk bidang belah ketupat. Garis ini memandu agar susunan motif teratur dan tidak berantakan.</p>
+            </div>
+          </li>
+          <li>
+            <div class="tahap-gambar">
+              <span>Ilustrasi</span>
+              <img src="nitik-2-canting-cawang.jpg" alt="Ilustrasi: Membuat canting cawang" loading="lazy" onerror="this.remove()">
+            </div>
+            <div class="tahap-teks">
+              <span class="chip">Tahap 2</span>
+              <h3>Membuat canting cawang</h3>
+              <p>Canting Nitik disebut canting cawang. Ujungnya dibagi menjadi empat bagian sehingga menghasilkan malam berbentuk titik persegi. Bentuk ujungnya menentukan hasil titik di kain, jadi pembuatannya butuh ketelitian.</p>
+            </div>
+          </li>
+          <li>
+            <div class="tahap-gambar">
+              <span>Ilustrasi</span>
+              <img src="nitik-3-pencantingan.jpg" alt="Ilustrasi: Pencantingan" loading="lazy" onerror="this.remove()">
+            </div>
+            <div class="tahap-teks">
+              <span class="chip">Tahap 3</span>
+              <h3>Pencantingan</h3>
+              <p>Berbeda dengan membatik biasa yang menggoreskan canting, Nitik dikerjakan dengan menekan canting pada kain secara bertahap. Titik-titik persegi atau belah ketupat itu disusun menjadi ornamen dan pola.</p>
+            </div>
+          </li>
+          <li>
+            <div class="tahap-gambar">
+              <span>Ilustrasi</span>
+              <img src="nitik-4-pewarnaan-pelorodan.jpg" alt="Ilustrasi: Pewarnaan dan pelorodan" loading="lazy" onerror="this.remove()">
+            </div>
+            <div class="tahap-teks">
+              <span class="chip">Tahap 4</span>
+              <h3>Pewarnaan dan pelorodan</h3>
+              <p>Setelah pencantingan selesai, kain diwarnai dengan pewarna batik. Lalu dilakukan pelorodan, yaitu melepas malam dari kain memakai air panas sehingga motif tampak jelas.</p>
             </div>
           </li>
         </ol>

@@ -217,14 +217,83 @@
 }
 .tombol-ajak:active { transform: scale(0.96); }
 
+/* ---------- Cuplikan Cara Pembuatan (blur bergradasi) ---------- */
+.cuplikan {
+  position: relative;
+  max-height: 300px;
+  margin-top: 28px;
+  overflow: hidden;
+}
+.cuplikan .alur { margin-top: 0; }
+.kabur {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 170px;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(246, 234, 216, 0), rgba(246, 234, 216, 0.9) 85%);
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 70%);
+  mask-image: linear-gradient(to bottom, transparent, #000 70%);
+}
+.lihat {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.8rem 1.5rem;
+  border-radius: 999px;
+  background: var(--coklat);
+  color: #fff;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(92, 51, 23, 0.3);
+  -webkit-tap-highlight-color: transparent;
+}
+.lihat:active { transform: translateX(-50%) scale(0.96); }
+
 @media (min-width: 768px) {
+  .cuplikan { max-height: none; overflow: visible; }
+  .kabur { display: none; }
+  .lihat, .lihat:active { position: static; display: flex; width: max-content; margin: 32px auto 0; transform: none; }
   .macam {
-    padding-left: max(var(--pad), calc((100vw - 1100px) / 2 + var(--pad)));
+    padding-left: 16px;
     padding-right: var(--pad);
     scroll-padding-left: max(var(--pad), calc((100vw - 1100px) / 2 + var(--pad)));
   }
   .A { gap: 16px; }
   .kotak span { font-size: 0.95rem; }
+  /* ---------- Layar lebar ---------- */
+@media (min-width: 1400px) {
+  /* Motif Unggulan: judul di tengah, gambar selebar layar */
+  .motif .wrap { max-width: none; margin: 0 auto; text-align: center; }
+  .macam {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 6px;
+    margin-top: 28px;
+    padding: 16px;
+    overflow: visible;
+  }
+  .macam figure { flex: none; }
+  .macam img {
+    aspect-ratio: auto;
+    height: clamp(340px, 28vw, 520px);
+    object-fit: cover;
+    border-radius: 0;
+  }
+  .macam figcaption { padding: 64px 24px 22px; border-radius: 0; text-align: left; }
+  .macam figcaption h3 { font-size: 1.3rem; }
+
+  /* Ajakan "Ayo kanca-kanca": tepat di tengah layar */
+  .ajak .wrap { max-width: none; margin: 0 auto; }
+}
+
 }
   </style>
 </head>
@@ -265,54 +334,60 @@
       </div>
       <div class="macam">
         <figure>
-          <img src="gambar1.jpg" alt="Batik Parang">
+          <img src="Batik1.jpg" alt="Batik Parang">
           <figcaption><h3>Batik Parang</h3><p>Garis diagonal bak ombak, lambang keteguhan.</p></figcaption>
         </figure>
         <figure>
-          <img src="buku.jpg" alt="Batik Kawung">
+          <img src="Batik2.webp" alt="Batik Kawung">
           <figcaption><h3>Batik Kawung</h3><p>Bulatan berpola buah aren, lambang kesucian.</p></figcaption>
         </figure>
         <figure>
-          <img src="scan.jpg" alt="Batik Truntum">
+          <img src="Batik3.jpg" alt="Batik Truntum">
           <figcaption><h3>Batik Truntum</h3><p>Motif bintang kecil, lambang cinta yang tumbuh.</p></figcaption>
         </figure>
         <figure>
-          <img src="stik-ps.jpg" alt="Batik Sido Mukti">
+          <img src="Batik4.jpg" alt="Batik Sido Mukti">
           <figcaption><h3>Batik Sido Mukti</h3><p>Motif pengantin, harapan hidup mulia.</p></figcaption>
         </figure>
         <figure>
-          <img src="gambar1.jpg" alt="Batik Ceplok">
+          <img src="Batik5.jpg" alt="Batik Ceplok" onerror="this.closest('figure').remove()">
           <figcaption><h3>Batik Ceplok</h3><p>Pola geometris berulang yang rapi.</p></figcaption>
         </figure>
       </div>
     </section>
 
-    <!-- Alur pembuatan -->
+    <!-- Alur pembuatan (cuplikan) -->
     <section class="videos">
       <div class="wrap">
         <h2 class="font">Cara Pembuatan</h2>
-        <ol class="alur">
-          <li>
-            <span class="no">1</span>
-            <h3>Membuat pola</h3>
-            <p>Motif digambar dulu di kain dengan pensil.</p>
-          </li>
-          <li>
-            <span class="no">2</span>
-            <h3>Nyanting</h3>
-            <p>Malam panas ditorehkan mengikuti pola memakai canting.</p>
-          </li>
-          <li>
-            <span class="no">3</span>
-            <h3>Pewarnaan</h3>
-            <p>Kain dicelup atau dicolet agar bagian tanpa malam terwarnai.</p>
-          </li>
-          <li>
-            <span class="no">4</span>
-            <h3>Nglorod</h3>
-            <p>Kain direbus untuk melepas malam, motif pun tampak.</p>
-          </li>
-        </ol>
+      </div>
+      <div class="cuplikan">
+        <div class="wrap">
+          <ol class="alur">
+            <li>
+              <span class="no">1</span>
+              <h3>Membuat pola</h3>
+              <p>Motif digambar dulu di kain dengan pensil.</p>
+            </li>
+            <li>
+              <span class="no">2</span>
+              <h3>Nyanting</h3>
+              <p>Malam panas ditorehkan mengikuti pola memakai canting.</p>
+            </li>
+            <li>
+              <span class="no">3</span>
+              <h3>Pewarnaan</h3>
+              <p>Kain dicelup atau dicolet agar bagian tanpa malam terwarnai.</p>
+            </li>
+            <li>
+              <span class="no">4</span>
+              <h3>Nglorod</h3>
+              <p>Kain direbus untuk melepas malam, motif pun tampak.</p>
+            </li>
+          </ol>
+        </div>
+        <div class="kabur" aria-hidden="true"></div>
+        <a class="lihat" href="proses.html">Lihat selengkapnya <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
     </section>
 

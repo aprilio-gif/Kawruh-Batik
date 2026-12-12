@@ -18,8 +18,6 @@
   grid-template-columns: repeat(2, 1fr);
   gap: 12px;
 }
-.grid-motif li:first-child { grid-column: 1 / -1; }
-.grid-motif li:first-child .tile { aspect-ratio: 16 / 10; }
 
 .tile {
   position: relative;
@@ -59,9 +57,7 @@
 .catatan { margin-top: 20px; font-size: 0.9rem; color: #8a6a50; }
 
 @media (min-width: 700px) {
-  .grid-motif { grid-template-columns: repeat(5, 1fr); }
-  .grid-motif li:first-child { grid-column: auto; }
-  .grid-motif li:first-child .tile { aspect-ratio: 3 / 4; }
+  .grid-motif { grid-template-columns: repeat(4, 1fr); }
 }
 
 /* ---------- Popup makna ---------- */
