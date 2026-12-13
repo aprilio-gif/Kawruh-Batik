@@ -129,7 +129,10 @@ body { background: #000; }
   padding: 24px var(--pad) calc(28px + env(safe-area-inset-bottom));
   background: var(--navy-2);
 }
-.hasil-scan[hidden] { display: none; }
+.hasil-scan[hidden], .hasil-scan [hidden] { display: none; }
+.hasil-scan ul { list-style: none; max-width: 420px; margin: 0 0 14px; }
+.hasil-scan li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
+.hasil-scan .catatan-ai { margin-bottom: 16px; font-size: 0.85rem; color: rgba(255, 255, 255, 0.6); }
 .hasil-scan .isi { max-width: 640px; margin: 0 auto; }
 .hasil-scan h2 { margin-bottom: 6px; font-size: 1.3rem; }
 .hasil-scan p { margin-bottom: 16px; line-height: 1.6; color: rgba(255, 255, 255, 0.85); }
@@ -172,7 +175,10 @@ body { background: #000; }
       <div class="isi">
         <h2 id="hasil-judul">Foto tersimpan</h2>
         <p id="hasil-teks"></p>
+        <ul id="hasil-top"></ul>
+        <p class="catatan-ai" id="catatan-ai" hidden>Ini perkiraan mesin dan bisa meleset, terutama untuk motif yang mirip.</p>
         <div class="tombol-baris">
+          <a class="btn emas" id="hasil-link" href="motifjogja.html" hidden>Lihat makna</a>
           <button class="btn emas" id="ulang" type="button">Foto ulang</button>
           <a class="btn garis" href="motifjogja.html">Lihat motif khas Yogyakarta</a>
         </div>
@@ -187,7 +193,9 @@ body { background: #000; }
 
   </main>
 
+  <script src="motif.js"></script>
   <script src="app.js"></script>
+  <script type="module" src="pengenal.js"></script>
   <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -197,10 +205,10 @@ body { background: #000; }
 
   /* ====== SAMBUNGKAN PENGENALAN MOTIF DI SINI ======
      Fungsi ini menerima foto (Blob) dan harus mengembalikan Promise berisi
-     { nama: 'Parang Rusak', makna: '...' }  atau  null kalau belum dikenali.
+     { nama: 'Parang', makna: '...' }  atau  null kalau belum dikenali.
      Sementara ini selalu null, jadi yang tampil hanya foto hasil jepretan. */
   function kenaliBatik(blob) {
-    return Promise.resolve(null);
+    return window.pengenalBatik ? window.pengenalBatik(blob) : Promise.resolve(null);   // pengenal.js
   }
 
   function berhenti() {
@@ -254,13 +262,25 @@ body { background: #000; }
 
     $('hasil-judul').textContent = 'Menganalisis…';
     $('hasil-teks').textContent = '';
+    $('hasil-top').textContent = '';
+    $('catatan-ai').hidden = true;
+    $('hasil-link').hidden = true;
     hasil.hidden = false;
     hasil.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 
     kenaliBatik(blob).then(function (h) {
       if (h) {
-        $('hasil-judul').textContent = h.nama;
-        $('hasil-teks').textContent = h.makna || '';
+        $('hasil-judul').textContent = h.yakin ? h.nama : 'Belum yakin';
+        $('hasil-teks').textContent = h.yakin ? (h.singkat || '') : 'Coba foto lebih dekat dan lebih terang, dengan kain memenuhi bingkai. Tebakan terdekat:';
+        h.top.forEach(function (t) {
+          var li = document.createElement('li');
+          li.innerHTML = '<span></span><b></b>';
+          li.firstChild.textContent = t.nama;
+          li.lastChild.textContent = Math.round(t.p * 100) + '%';
+          $('hasil-top').appendChild(li);
+        });
+        $('catatan-ai').hidden = false;
+        if (h.yakin) { $('hasil-link').href = 'motifjogja.html?motif=' + encodeURIComponent(h.id); $('hasil-link').hidden = false; }
       } else {
         $('hasil-judul').textContent = 'Foto tersimpan';
         $('hasil-teks').textContent = 'Pengenalan motif belum aktif. Sementara itu, cocokkan fotomu dengan motif di halaman Motif khas Yogyakarta.';
