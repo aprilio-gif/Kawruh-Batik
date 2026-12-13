@@ -63,4 +63,19 @@
 `;
 
   document.body.insertAdjacentHTML('afterbegin', html);
+
+  // Mulai mengunduh model pengenal motif (scan batik) di latar belakang di SEMUA halaman,
+  // setelah halaman selesai dimuat, supaya Scan Batik siap dipakai begitu dibuka.
+  // scan.html dan kamera.html sudah memuat pengenal.js sendiri, jadi dilewati di sana.
+  window.addEventListener('load', function () {
+    function mulai() {
+      if (document.querySelector('script[src$="pengenal.js"]')) return;
+      var s = document.createElement('script');
+      s.type = 'module';
+      s.src = 'pengenal.js';
+      document.head.appendChild(s);
+    }
+    if ('requestIdleCallback' in window) requestIdleCallback(mulai, { timeout: 3000 });
+    else setTimeout(mulai, 1500);
+  });
 })();

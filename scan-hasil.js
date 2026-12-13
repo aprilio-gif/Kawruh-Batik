@@ -5,6 +5,15 @@
   var PERINGATAN = 'Hasil ini hanya perkiraan komputer dan bisa kurang akurat, terutama untuk motif yang mirip atau foto yang kurang jelas. Angka persen menunjukkan seberapa yakin model, bukan jaminan benar. Cocokkan juga dengan halaman Motif khas Yogyakarta.';
   var nomor = 0;
 
+  // Kartu ringkas motif (popup) dimuat sekali saat hasil pertama tampil
+  function muatKartu() {
+    if (window.bukaKartuMotif || document.getElementById('skrip-kartu-motif')) return;
+    var s = document.createElement('script');
+    s.id = 'skrip-kartu-motif';
+    s.src = 'kartu-motif.js';
+    document.head.appendChild(s);
+  }
+
   function el(tag, kelas, teks) {
     var e = document.createElement(tag);
     if (kelas) e.className = kelas;
@@ -70,7 +79,8 @@
       if (s) li.appendChild(el('small', null, s));
       if (t.id !== 'lainnya') {
         var a = el('a', null, 'Lihat makna ' + t.nama);
-        a.href = 'motifjogja.html?motif=' + encodeURIComponent(t.id);
+        a.href = 'motifjogja.html?motif=' + encodeURIComponent(t.id);   // cadangan kalau kartu belum termuat
+        a.setAttribute('data-motif', t.id);                              // diurus kartu-motif.js (popup)
         li.appendChild(a);
       }
       ul.appendChild(li);
@@ -106,6 +116,7 @@
           return;
         }
         tampilHasil(k, h);
+        muatKartu();
         wadah.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       })
       .catch(function () {
