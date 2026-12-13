@@ -7,7 +7,7 @@
   <title>Kawruh Batik</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Noto+Sans+Javanese&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Lora:wght@600&family=Noto+Sans+Javanese&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="halaman.css">
   <style>
@@ -48,16 +48,24 @@
   color: #fff;
 }
 .slogan {
+  display: block;
   margin-top: 8px;
-  font-size: clamp(1.1rem, 4vw, 1.6rem);
+  /* membesar halus mengikuti lebar HP, berhenti di 2.6rem supaya tidak raksasa di layar lebar */
+  font-size: clamp(1.6rem, 6.5vw, 2.6rem);
+  line-height: 1.2;
   color: var(--krem);
 }
 
 .pengantar {
-  max-width: 600px;
+  max-width: 62ch;                  /* panjang baris tetap nyaman dibaca di layar lebar */
   margin-top: 16px;
-  font-size: clamp(0.95rem, 3.4vw, 1.05rem);
+  font-size: clamp(1rem, 0.9rem + 0.4vw, 1.125rem);   /* naik tipis sampai ±18px lalu berhenti */
   line-height: 1.7;
+  text-align: justify;              /* rata kanan-kiri */
+  text-align-last: left;
+  hyphens: auto;                    /* kata dipotong rapi supaya spasi tidak bolong-bolong di HP kecil */
+  -webkit-hyphens: auto;
+  text-wrap: pretty;
   color: #fff;
   text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
 }
@@ -152,6 +160,37 @@
   color: rgba(255, 255, 255, 0.85);
 }
 
+/* Kartu terakhir: ajakan ke halaman motif */
+.macam .lainnya {
+  flex: 0 0 min(72vw, 280px);
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  aspect-ratio: 3 / 4;
+  padding: 20px;
+  border: 2px dashed rgba(224, 179, 106, 0.7);
+  border-radius: 14px;
+  background: rgba(17, 24, 39, 0.25);
+  color: var(--krem);
+  text-align: center;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.2s ease;
+}
+.macam .lainnya:active { transform: scale(0.97); }
+.macam .lainnya svg {
+  width: 48px;
+  height: 48px;
+  padding: 12px;
+  border-radius: 50%;
+  background: var(--emas);
+  color: var(--coklat-tua);
+}
+.macam .lainnya b { font-size: 1.15rem; }
+.macam .lainnya small { font-size: 0.85rem; line-height: 1.4; color: rgba(255, 255, 255, 0.8); }
+
 /* ---------- Cara Pembuatan ---------- */
 .videos {
   padding: 48px 0;
@@ -184,7 +223,7 @@
   font-weight: 700;
 }
 .alur h3 { font-size: 1.1rem; margin-bottom: 4px; }
-.alur p { font-size: 0.95rem; color: #6b4a33; }
+.alur p { font-size: var(--teks-kecil); color: #6b4a33; }
 
 /* ---------- Fakta ---------- */
 .facts {
@@ -291,6 +330,12 @@
     overflow: visible;
   }
   .macam figure { flex: none; }
+  .macam .lainnya {
+    flex: none;
+    aspect-ratio: auto;
+    height: clamp(340px, 28vw, 520px);
+    border-radius: 0;
+  }
   .macam img {
     aspect-ratio: auto;
     height: clamp(340px, 28vw, 520px);
@@ -343,7 +388,7 @@
     <!-- Motif Unggulan -->
     <section class="motif">
       <div class="wrap">
-        <h2 class="font">Motif Unggulan</h2>
+        <h2 class="font">Jelajahi Motif</h2>
       </div>
       <div class="macam">
         <figure data-motif="parang" role="button" tabindex="0" aria-label="Lihat makna motif">
@@ -366,6 +411,11 @@
           <img src="ceplok.jpg" alt="Batik Ceplok">
           <figcaption><h3>Batik Ceplok</h3><p>Pola geometris berulang yang rapi.</p></figcaption>
         </figure>
+        <a class="lainnya" href="motifjogja.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          <b>Lihat motif lain</b>
+          <small>Jelajahi semua motif khas Yogyakarta</small>
+        </a>
       </div>
     </section>
 
