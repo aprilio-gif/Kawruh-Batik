@@ -6,7 +6,7 @@
   if (window.bukaKartuMotif) return;
 
   var CSS = '\
-.km{position:fixed;inset:0;z-index:2500;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;visibility:hidden;transition:opacity .25s ease,visibility 0s .25s}\
+.km{position:fixed;inset:0;z-index:2500;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:opacity .25s ease,visibility 0s .25s}\
 .km.muncul{opacity:1;visibility:visible;transition:opacity .25s ease,visibility 0s}\
 .km-kartu{display:flex;flex-direction:column;width:100%;max-width:420px;max-height:calc(100svh - 32px);overflow:hidden;border-radius:22px;background:var(--krem,#f6ead8);color:var(--coklat-tua,#5c3317);box-shadow:0 20px 50px rgba(0,0,0,.4);transform:translateY(18px) scale(.98);transition:transform .3s cubic-bezier(.32,.72,0,1)}\
 .km.muncul .km-kartu{transform:none}\

@@ -97,7 +97,7 @@
     st.appendChild(el('span', 'hs-putar'));
     var tt = el('div');
     tt.appendChild(el('div', null, 'Menganalisis foto…'));
-    tt.appendChild(el('div', 'hs-kecil', 'Pertama kali, model (±25 MB) diunduh dulu sehingga bisa agak lama.'));
+    tt.appendChild(el('div', 'hs-kecil', 'Tunggu.'));
     st.appendChild(tt);
     k.appendChild(st);
     wadah.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -126,4 +126,43 @@
         k.appendChild(el('p', 'hs-teks', 'Foto belum bisa dianalisis. Coba pilih atau ambil foto lain.'));
       });
   };
+
+  /* Layar loading: tampil di scan.html selama model diunduh/disiapkan */
+  (function layarMuat() {
+    if (!document.getElementById('pilihan')) return;          // hanya di scan.html
+    var o = el('div', 'muat-layar');
+    o.setAttribute('role', 'status');
+    o.setAttribute('aria-live', 'polite');
+    o.innerHTML =
+      '<div class="muat-isi">' +
+        '<span class="muat-putar" aria-hidden="true"></span>' +
+        '<h2>Menyiapkan pengenal batik</h2>' +
+        '<p class="muat-ket">Sedang mengunduh model.</p>' +
+        '<div class="muat-batang"><i></i></div>' +
+        '<p class="muat-persen">0%</p>' +
+        '<button class="muat-lewati" type="button" hidden>Lewati dulu</button>' +
+      '</div>';
+    var isi = o.querySelector('.muat-batang i'), pct = o.querySelector('.muat-persen'), lewati = o.querySelector('.muat-lewati');
+    document.body.appendChild(o);
+    document.documentElement.classList.add('kunci');
+
+    var selesai = false;
+    function tutup() {
+      if (selesai) return;
+      selesai = true;
+      document.documentElement.classList.remove('kunci');
+      o.classList.add('selesai');
+      setTimeout(function () { o.remove(); }, 400);
+    }
+    function ubah(s) {
+      if (!s) return;
+      isi.style.width = s.persen + '%';
+      pct.textContent = s.persen + '%';
+      if (s.fase === 'siap' || s.fase === 'gagal') tutup();
+    }
+    window.addEventListener('modelstatus', function (e) { ubah(e.detail); });
+    ubah(window.statusModel);
+    lewati.addEventListener('click', tutup);
+    setTimeout(function () { lewati.hidden = false; }, 15000);
+  })();
 })();

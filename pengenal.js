@@ -28,6 +28,23 @@ export function ambilFitur(dims, data) {
   return f;
 }
 
+// Status unduhan model, dibaca layar loading di scan.html (window.statusModel + event "modelstatus")
+const status = { fase: 'unduh', persen: 0 };
+const berkas = {};
+function lapor(fase) {
+  if (fase) status.fase = fase;
+  if (typeof window !== 'undefined') window.dispatchEvent(new CustomEvent('modelstatus', { detail: status }));
+}
+function progres(p) {
+  if (p.status === 'progress' && p.file && p.total) {
+    berkas[p.file] = { l: p.loaded, t: p.total };
+    let l = 0, t = 0;
+    for (const k in berkas) { l += berkas[k].l; t += berkas[k].t; }
+    status.persen = Math.max(status.persen, Math.min(99, Math.round(l / t * 100)));
+    lapor();
+  }
+}
+
 let siap = null;
 function muat() {
   if (!siap) siap = (async () => {
@@ -35,8 +52,10 @@ function muat() {
     if (!res.ok) throw new Error('model-batik.json belum ada');
     const m = await res.json();
     const T = await import(URL_TF);
-    const proses = await T.AutoProcessor.from_pretrained(m.model);
-    const net = await T.AutoModel.from_pretrained(m.model, { dtype: m.dtype || 'q8' });
+    const proses = await T.AutoProcessor.from_pretrained(m.model, { progress_callback: progres });
+    const net = await T.AutoModel.from_pretrained(m.model, { dtype: m.dtype || 'q8', progress_callback: progres });
+    status.persen = 100;
+    lapor('siap');
     return { m, T, proses, net };
   })();
   return siap;
@@ -61,5 +80,6 @@ async function pengenalBatik(blob) {
 
 if (typeof window !== 'undefined') {
   window.pengenalBatik = pengenalBatik;
-  muat().catch(() => {});   // mulai unduh model di latar belakang saat halaman dibuka
+  window.statusModel = status;
+  muat().catch(() => lapor('gagal'));   // mulai unduh model di latar belakang saat halaman dibuka
 }
