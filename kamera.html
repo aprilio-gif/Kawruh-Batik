@@ -39,6 +39,9 @@ body { background: #000; }
 }
 .layar [hidden] { display: none; }
 
+/* Tombol flash */
+#senter[aria-pressed="true"] { background: #fff; color: #000; }
+
 /* Bingkai + garis pindai */
 .bingkai {
   position: absolute;
@@ -91,14 +94,16 @@ body { background: #000; }
 
 /* ---------- Tombol kontrol ---------- */
 .kontrol {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: center;
-  gap: 44px;
+  justify-items: center;
+  column-gap: 16px;
   padding: 18px 0 calc(18px + env(safe-area-inset-bottom));
   background: #000;
 }
 .kontrol[hidden] { display: none; }
+.kanan { display: flex; gap: 12px; }
 .rana {
   width: 72px;
   height: 72px;
@@ -155,12 +160,17 @@ body { background: #000; }
         <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
       </a>
       <button class="rana" id="rana" type="button" aria-label="Ambil foto"></button>
+      <div class="kanan">
       <button class="sisi" id="balik" type="button" aria-label="Putar kamera">
         <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M20 8a8 8 0 0 0-14-2L4 8M4 4v4h4"/>
           <path d="M4 16a8 8 0 0 0 14 2l2-2M20 20v-4h-4"/>
         </svg>
       </button>
+      <button class="sisi" id="senter" type="button" aria-label="Flash" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>
+      </button>
+      </div>
     </div>
 
     <section class="hasil-kamera" id="blok-hasil" hidden>
@@ -187,8 +197,46 @@ body { background: #000; }
   var layar = $('layar'), video = $('video'), foto = $('foto'), petunjuk = $('petunjuk');
   var kanvas = $('kanvas'), kontrol = $('kontrol'), blok = $('blok-hasil');
   var stream = null, hadap = 'environment', diam = false, urlFoto = null;
+  var teksAsal = '';
+  var senter = $('senter'), nyala = false, jeda = null;
+  var ARAHAN = 'Arahkan kamera ke kain batik';
+
+  function tandaiSenter(v) {
+    nyala = v;
+    senter.setAttribute('aria-pressed', String(v));
+  }
+
+  function pesanSenter(pesan) {
+    if (!jeda) teksAsal = petunjuk.textContent;
+    clearTimeout(jeda);
+    petunjuk.textContent = pesan;
+    jeda = setTimeout(function () { jeda = null; petunjuk.textContent = teksAsal; }, 2500);
+  }
+
+  async function ubahSenter() {
+    var track = stream && stream.getVideoTracks()[0];
+    if (!track) {
+      pesanSenter('Flash hanya bisa dipakai saat kamera aktif');
+      return;
+    }
+    var kemampuan = track.getCapabilities ? track.getCapabilities() : {};
+    if (!kemampuan.torch) {
+      pesanSenter('Flash tidak didukung di kamera atau browser ini');
+      return;
+    }
+    var baru = !nyala;
+    try {
+      await track.applyConstraints({ advanced: [{ torch: baru }] });
+      if (stream && stream.getVideoTracks()[0] === track) tandaiSenter(baru);
+    } catch (e) {
+      pesanSenter('Flash gagal dinyalakan');
+    }
+  }
 
   function berhenti() {
+    clearTimeout(jeda);
+    jeda = null;
+    tandaiSenter(false);
     if (stream) {
       stream.getTracks().forEach(function (t) { t.stop(); });
       stream = null;
@@ -221,7 +269,7 @@ body { background: #000; }
       });
       video.srcObject = stream;
       await video.play().catch(function () {});
-      petunjuk.textContent = 'Arahkan kamera ke kain batik';
+      petunjuk.textContent = ARAHAN;
     } catch (e) {
       gagal('Izin kamera ditolak atau kamera tidak ditemukan.');
     }
@@ -253,6 +301,7 @@ body { background: #000; }
   }
 
   $('rana').addEventListener('click', ambil);
+  senter.addEventListener('click', ubahSenter);
   $('berkas-kamera').addEventListener('change', function (e) {
     var f = e.target.files && e.target.files[0];
     if (f) tampilFoto(f);
